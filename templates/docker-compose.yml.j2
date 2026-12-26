@@ -11,9 +11,9 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.nexus.entrypoints=web,websecure"
       - "traefik.http.routers.nexus.rule=Host(`${trf_domain}`) && PathPrefix(`/nexus`)"
-    {% if use_traefik_tls %}
+{% if use_traefik_tls %}
       - "traefik.http.routers.nexus.tls=true"
-    {% endif %}
+{% endif %}
 {% endif %}
     ports:
       - "{{ nexus_port }}:8081"
@@ -22,9 +22,9 @@ services:
     restart: unless-stopped
 {% if use_extra_hosts %}
     extra_hosts:
-    {% for host in extra_hosts %}
-    - {{ host }}
-    {% endfor %}
+{% for host in extra_hosts %}
+      - {{ host }}
+{% endfor %}
 {% endif %}
 {% if use_dkr_net %}
     networks:
