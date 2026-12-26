@@ -4,6 +4,8 @@
 
 변경 알림이 없어도 처음 설치하거나 중지된 서비스를 다시 시작할 수 있습니다.
 
+[전체 Ansible Role 목록과 사용 가이드](https://github.com/codesuiteapp/ansible-roles/blob/main/docs/roles.md)
+
 ## 사용 가이드
 
 1. [설치와 첫 실행](docs/getting-started.md)
