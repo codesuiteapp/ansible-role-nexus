@@ -17,13 +17,16 @@
     dest: "{{ item.dest }}"
     owner: "{{ adm_user }}"
     group: "{{ adm_group }}"
-    mode: '0644'
-    backup: true
+    mode: "{{ '0600' if item.src in ['.env.j2', 'docker-compose.yml.j2', 'settings.xml.j2'] else '0644' }}"
+    backup: false
+  diff: false
   loop:
     - { src: '.env.j2', dest: '{{ nexus_home }}/.env' }
     - { src: 'docker-compose.yml.j2', dest: '{{ nexus_home }}/docker-compose.yml' }
+  register: nexus_files
 
-- name: Restart nexus
-  ansible.builtin.command: echo success
-  changed_when: false
-  notify: Restart nexus
+- name: Ensure nexus is running and apply changed configuration
+  community.docker.docker_compose_v2:
+    project_src: "{{ nexus_home }}"
+    state: present
+    recreate: "{{ 'always' if (nexus_files.changed) else 'auto' }}"
